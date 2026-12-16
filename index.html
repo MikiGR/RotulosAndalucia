@@ -48,7 +48,7 @@ html.dyn .bar{transform:translateY(-110%);transition:transform .3s}html.dyn .bar
 .back h2{font-size:clamp(2.1rem,6vw,4rem);max-width:16ch;margin:0 auto 1rem}
 .back p{max-width:44ch;margin:0 auto 1.75rem;color:var(--muted)}
 .btns{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap}
-.front{display:none;background:radial-gradient(ellipse at 50% 45%,#262B52 0%,#14172B 62%);--r:-4vmax;
+.front{display:none;background:radial-gradient(ellipse at 50% 45%,#262B52 0%,#14172B 62%);--r:0vmax;
   -webkit-mask-image:radial-gradient(circle at 50% 50%,transparent var(--r),#000 calc(var(--r) + 4vmax));
   mask-image:radial-gradient(circle at 50% 50%,transparent var(--r),#000 calc(var(--r) + 4vmax))}
 html.dyn .front{display:grid}
@@ -245,6 +245,7 @@ var cmp=$('cmp'),rg=cmp.querySelector('input');rg.addEventListener('input',funct
 
 var L=[];[].forEach.call(document.querySelectorAll('.line'),function(l){l.dataset.t.split('').forEach(function(c){var s=el('span','ch',c);l.appendChild(s);L.push(s)})});
 if(!dyn)return;
+if('scrollRestoration' in history)history.scrollRestoration='manual';
 var cl=function(v){return Math.min(1,Math.max(0,v))};
 function prog(e){return cl(-e.getBoundingClientRect().top/(e.offsetHeight-innerHeight))}
 var hero=$('hero'),front=$('front'),sign=$('sign'),hint=$('hint'),bar=$('bar'),sn=$('sn'),sd=$('sd'),sc=$('sc'),sl=$('sl').children,cur=-1,
@@ -252,7 +253,7 @@ var hero=$('hero'),front=$('front'),sign=$('sign'),hint=$('hint'),bar=$('bar'),s
 function upd(){tick=false;
  var p=prog(hero),n=cl(p/.45)*L.length;
  L.forEach(function(e,i){e.classList.toggle('on',i<n)});
- var b=cl((p-.5)/.5);front.style.setProperty('--r',(-4+b*72)+'vmax');sign.style.transform='scale('+(1+b*.25)+')';
+ var b=cl((p-.5)/.5);front.style.setProperty('--r',(b*72)+'vmax');front.style.webkitMaskImage=front.style.maskImage=b>0?'':'none';sign.style.transform='scale('+(1+b*.25)+')';
  hint.style.opacity=p<.04?1:0;front.style.visibility=b>=1?'hidden':'visible';
  bar.classList.toggle('show',p>.98);
  var q=prog(svc),i=Math.min(S.length-1,Math.floor(q*S.length));
